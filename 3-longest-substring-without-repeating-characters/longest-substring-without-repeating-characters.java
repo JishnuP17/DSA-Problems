@@ -3,19 +3,26 @@ class Solution {
         int j;
         int maxlen = 0;
         int n = s.length();
-        if(n==1){
-            return 1;
+        if(n==1 || n==0){
+            return n;
         }
-        Set<Character> set = new HashSet<>();
-        for(int i=0;i<n-1;i++){
-            set.add(s.charAt(i));
-            j = i+1;
-            while(j<n && !set.contains(s.charAt(j))){
-                set.add(s.charAt(j));
-                j++;
+        HashMap<Character,Integer> hm = new HashMap<>();
+        int l = 0;int r= 1;
+        hm.put(s.charAt(l),l);
+        while(r<n){
+            if(!hm.containsKey(s.charAt(r))){
+                hm.put(s.charAt(r),r);
+                r++;
             }
-            maxlen = Math.max(j-i,maxlen);
-            set.clear();
+            else if(hm.get(s.charAt(r))>=l){
+                l = hm.get(s.charAt(r))+1;
+                hm.put(s.charAt(r),r);
+                r++;
+            }else{
+                hm.put(s.charAt(r), r);
+                r++;
+            }
+            maxlen = Math.max(r-l,maxlen);
         }
         return maxlen;
     }
